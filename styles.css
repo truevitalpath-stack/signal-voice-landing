@@ -1511,3 +1511,39 @@ body {
     font-size: 0.95rem;
   }
 }
+
+/* Grid columns must be allowed to shrink below their content's min-content
+   size, otherwise code blocks and long labels force horizontal overflow. */
+.hero-grid,
+.comparison-grid,
+.usecase-grid,
+.tradeoff-grid,
+.blueprint-grid,
+.capture-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-grid > *,
+.comparison-grid > *,
+.usecase-grid > *,
+.tradeoff-grid > *,
+.blueprint-grid > *,
+.capture-grid > *,
+.bp-card,
+.studio-card {
+  min-width: 0;
+}
+
+pre {
+  max-width: 100%;
+}
+
+@media (min-width: 960px) {
+  .capture-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  .blueprint-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
