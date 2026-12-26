@@ -1117,4 +1117,349 @@ code {
     padding-top: 0;
     padding-left: 1.75rem;
   }
+
+  .capture-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .blueprint-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
+
+/* ==========================================================================
+   Email Capture Squeeze Page & Unlocked Blueprint
+   ========================================================================== */
+
+.capture-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.capture-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.capture-section {
+  width: 100%;
+  padding: 2.5rem 0 4rem;
+}
+
+.capture-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.capture-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.45rem, 5.5vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.capture-title em {
+  display: block;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.capture-subtitle {
+  margin: 0 0 2rem;
+  max-width: 560px;
+  font-size: 1.06rem;
+  color: var(--ink-muted);
+  line-height: 1.62;
+}
+
+.blueprint-preview-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.blueprint-preview-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.preview-index {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0.2rem 0.48rem;
+  line-height: 1.2;
+}
+
+.blueprint-preview-list strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 0.15rem;
+}
+
+.blueprint-preview-list p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.capture-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-md);
+}
+
+.capture-card-head {
+  margin-bottom: 1.25rem;
+}
+
+.capture-card-title {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.12;
+}
+
+.capture-card-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.capture-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-optional {
+  font-weight: 400;
+  color: var(--ink-subtle);
+}
+
+.field-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.consent-row input[type="checkbox"] {
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.form-status {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.form-status.is-error {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.form-status.is-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.capture-trust {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.capture-skip {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Unlocked banner & blueprint cards on guide.html */
+.unlocked-banner {
+  background: var(--ok-soft);
+  border-bottom: 1px solid hsla(152, 54%, 30%, 0.25);
+  color: var(--ok);
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.unlocked-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.blueprint-section {
+  border-top: 1px solid var(--border);
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.bp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.bp-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bp-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.btn-copy {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.62rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-copy:hover {
+  border-color: var(--ink);
+}
+
+.btn-copy.is-copied {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+
+.bp-code {
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.bp-code code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.bp-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 960px) {
+  .capture-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .capture-card {
+    padding: 2rem;
+  }
+
+  .blueprint-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+

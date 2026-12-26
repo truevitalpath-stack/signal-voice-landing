@@ -423,5 +423,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Reveal unlocked banner after email capture redirect
+  const params = new URLSearchParams(window.location.search);
+  const banner = document.getElementById("unlocked-banner");
+  if (banner && params.get("unlocked") === "1") {
+    banner.hidden = false;
+  }
+
+  // Blueprint copy-to-clipboard buttons
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.innerText.trim());
+        btn.textContent = "Copied!";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("is-copied");
+        }, 1800);
+      } catch {
+        btn.textContent = "Select & Copy";
+      }
+    });
+  });
+
   window.addEventListener("resize", () => drawWaveform(isAnimating));
 });
