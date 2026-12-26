@@ -4,8 +4,7 @@
    ========================================================================== */
 
 const SHEET_CONFIG = {
-  // Example: "https://script.google.com/macros/s/AKfycbx.../exec"
-  scriptUrl: "",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxW_LL3a3mS4rcZqN_04Bwl1VlMKkOmbAz5V1PSZquAzXNeOBbnxoKUwR6pHYIpKBoG/exec",
   guidePath: "./guide.html",
   // Max time (ms) to wait for the no-cors request before redirecting to guide.html
   redirectDelayMs: 650,
