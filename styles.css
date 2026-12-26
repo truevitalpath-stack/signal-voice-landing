@@ -1547,3 +1547,11 @@ pre {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Template text inside cheat-sheet cards must wrap on narrow screens
+   instead of being truncated at the code block edge. */
+.bp-code,
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
