@@ -26,14 +26,8 @@ function buildGuideUrl(unlocked = false) {
   const params = new URLSearchParams(collectParams());
   if (unlocked) params.set("unlocked", "1");
   const qs = params.toString();
-  return qs ? `${SHEET_CONFIG.guidePath}?${qs}` : SHEET_CONFIG.guidePath;
-}
-
-function wireSkipLinks() {
-  const target = buildGuideUrl(false);
-  document.querySelectorAll('[data-preserve-params="true"]').forEach((link) => {
-    link.href = target;
-  });
+  const base = qs ? `${SHEET_CONFIG.guidePath}?${qs}` : SHEET_CONFIG.guidePath;
+  return unlocked ? `${base}#blueprint` : base;
 }
 
 function setStatus(msg, type = "error") {
@@ -49,7 +43,6 @@ function isValidEmail(email) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  wireSkipLinks();
 
   const form = document.getElementById("capture-form");
   const nameInput = document.getElementById("lead-name");
@@ -81,12 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (!consent) {
-      setStatus("Please check the consent box to unlock the blueprint.", "error");
-      consentInput?.focus();
-      return;
-    }
-
     submitBtn.disabled = true;
     submitLabel.textContent = "Unlocking Blueprint…";
 
@@ -94,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const payload = new URLSearchParams({
       email,
       first_name: firstName,
-      consent: "yes",
+      consent: consent ? "yes" : "no",
       utm_source: utm.utm_source || "",
       utm_medium: utm.utm_medium || "",
       utm_campaign: utm.utm_campaign || "",

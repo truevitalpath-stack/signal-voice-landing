@@ -106,7 +106,7 @@ concurrent calls, not just minutes.`,
     title: "Record once. Ship narration in 90+ languages.",
     desc: "Turn scripts, newsletters, and product walkthroughs into natural voiceovers, podcasts, and localized videos—without re-recording whenever a sentence changes.",
     bullets: [
-      "<strong>10-second Instant Clone:</strong> Capture a usable clone quickly on Starter ($6/mo) and up.",
+      "<strong>Instant Clone:</strong> Works from as little as 10 seconds of audio; 1–2 minutes gives a better clone. Starter ($6/mo) and up.",
       "<strong>Dubbing v2:</strong> Carries original speaker tone and pacing into translated tracks.",
       "<strong>Commercial rights:</strong> Unlocked on Starter and higher (not on Free).",
     ],

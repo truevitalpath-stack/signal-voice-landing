@@ -1463,3 +1463,51 @@ code {
   }
 }
 
+
+/* ==========================================================================
+   Amendments 2026-12-27 — mobile overflow fixes
+   Long button labels must wrap instead of pushing the page sideways.
+   ========================================================================== */
+body {
+  overflow-x: clip;
+}
+
+.btn {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+}
+
+.header-inner {
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.header-actions {
+  flex-wrap: wrap;
+}
+
+.hero-title,
+.capture-title,
+.section-title {
+  overflow-wrap: break-word;
+}
+
+.table-wrap {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .btn-lg {
+    padding: 0.85rem 1rem;
+  }
+
+  .cta-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .brand-name {
+    font-size: 0.95rem;
+  }
+}
